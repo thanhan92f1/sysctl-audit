@@ -1,0 +1,16 @@
+skip = ["kernel.sysrq", "net.ipv4.tcp_rfc1337"]
+
+[[check]]
+key = "net.ipv4.tcp_syncookies"
+op = "eq"
+value = "1"
+severity = "error"
+reason = "SYN flood protection is mandatory here"
+
+[[check]]
+key = "vm.mmap_min_addr"
+op = "ge"
+value = 65536
+severity = "warning"
+default = "65536"
+reason = "keep NULL-page mappings impossible"
